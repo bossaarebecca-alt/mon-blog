@@ -53,6 +53,18 @@ const articles = [
     contenu: "La boutique en ligne sera mon prochain grand projet. Elle contiendra une liste de produits, un système de filtrage par catégorie, un panier d'achat géré avec useState, et une page de commande. Ce projet va consolider toutes mes connaissances React.",
     emoji: "🛍️"
   },
+  {
+    id: 7,
+    titre: "comment faire du css",
+    categorie: "HTML/CSS",
+    date: "28 juin 2026",
+    resume: "une maniere de bien s'y prendre pour faire du css",
+    contenu: "comment faire du css meme si l on ne comprend rien la dessus",
+    emoji: "📝"
+  },
+
 ]
 
 export default articles
+
+ 

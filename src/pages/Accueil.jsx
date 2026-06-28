@@ -1,6 +1,8 @@
+// src/pages/Accueil.jsx
 import { useState } from 'react'
 import CarteArticle from '../components/CarteArticle'
 import articles from '../data/articles'
+import { DEGRADE_PRINCIPAL, POLICE_TITRE, STYLE_FOND_PAGE, STYLE_HERO_IMAGE } from '../utils/theme'
 
 function Accueil() {
   const [recherche, setRecherche] = useState('')
@@ -16,17 +18,38 @@ function Accueil() {
   })
 
   return (
-    <div style={{ background: '#f0f4f8', minHeight: '100vh' }}>
+    <div style={STYLE_FOND_PAGE}>
 
       {/* Hero */}
       <div style={{
-        background: 'linear-gradient(135deg, #E91E8C, #6C3FC5)',
-        padding: '4rem 2rem',
+        ...STYLE_HERO_IMAGE,
+        padding: '4.5rem 2rem',
         textAlign: 'center',
-        color: 'white'
+        color: 'white',
+        position: 'relative',
+        overflow: 'hidden'
       }}>
-        <h1 style={{ fontSize: '2.5rem', margin: '0 0 1rem' }}>Mon Blog Dev</h1>
-        <p style={{ fontSize: '1.1rem', opacity: 0.9, margin: '0 0 2rem' }}>
+        <span style={{
+          display: 'inline-block',
+          fontSize: '0.78rem',
+          fontWeight: 600,
+          letterSpacing: '1.2px',
+          textTransform: 'uppercase',
+          color: 'rgba(255,255,255,0.75)',
+          marginBottom: '0.9rem'
+        }}>
+          Journal de bord d'une développeuse
+        </span>
+        <h1 style={{
+          fontFamily: POLICE_TITRE,
+          fontSize: '2.6rem',
+          fontWeight: 800,
+          margin: '0 0 0.8rem',
+          letterSpacing: '-0.5px'
+        }}>
+          Mon Blog Dev
+        </h1>
+        <p style={{ fontSize: '1.05rem', opacity: 0.9, margin: '0 0 2.2rem' }}>
           Mon parcours d'apprentissage en développement web
         </p>
         <input
@@ -35,18 +58,19 @@ function Accueil() {
           value={recherche}
           onChange={e => setRecherche(e.target.value)}
           style={{
-            padding: '12px 20px',
+            padding: '13px 22px',
             borderRadius: '25px',
             border: 'none',
             width: '100%',
-            maxWidth: '400px',
+            maxWidth: '420px',
             fontSize: '0.95rem',
-            outline: 'none'
+            outline: 'none',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.15)'
           }}
         />
       </div>
 
-      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem 1.5rem' }}>
+      <div style={{ maxWidth: '920px', margin: '0 auto', padding: '2.2rem 1.5rem' }}>
 
         {/* Filtres categories */}
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '2rem' }}>
@@ -55,16 +79,16 @@ function Accueil() {
               key={cat}
               onClick={() => setCategorieActive(cat)}
               style={{
-                padding: '7px 18px',
+                padding: '8px 19px',
                 borderRadius: '20px',
                 border: 'none',
-                background: categorieActive === cat ? '#E91E8C' : 'white',
-                color: categorieActive === cat ? 'white' : '#666',
+                background: categorieActive === cat ? '#1a1a2e' : 'white',
+                color: categorieActive === cat ? 'white' : '#666677',
                 cursor: 'pointer',
-                fontSize: '0.9rem',
-                fontWeight: categorieActive === cat ? 'bold' : 'normal',
-                boxShadow: '0 1px 4px rgba(0,0,0,0.1)',
-                transition: 'all 0.2s ease'
+                fontSize: '0.88rem',
+                fontWeight: categorieActive === cat ? 700 : 500,
+                boxShadow: '0 1px 4px rgba(0,0,0,0.07)',
+                transition: 'all 0.18s ease'
               }}
             >
               {cat}
@@ -73,21 +97,21 @@ function Accueil() {
         </div>
 
         {/* Compteur */}
-        <p style={{ color: '#888', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+        <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.88rem', marginBottom: '1.6rem', fontWeight: 500 }}>
           {articlesFiltres.length} article{articlesFiltres.length > 1 ? 's' : ''} trouvé{articlesFiltres.length > 1 ? 's' : ''}
         </p>
 
         {/* Grille articles */}
         {articlesFiltres.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#888' }}>
-            <p style={{ fontSize: '2rem' }}>😕</p>
+          <div style={{ textAlign: 'center', padding: '3rem', color: 'rgba(255,255,255,0.7)' }}>
+            <p style={{ fontSize: '2rem', margin: '0 0 0.5rem' }}>😕</p>
             <p>Aucun article trouvé pour cette recherche.</p>
           </div>
         ) : (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: '1.5rem'
+            gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
+            gap: '1.4rem'
           }}>
             {articlesFiltres.map(article => (
               <CarteArticle key={article.id} article={article} />
